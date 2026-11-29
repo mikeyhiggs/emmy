@@ -1,13 +1,13 @@
-# emmy · v0.10 web
+# emmy · v0.12 web
 
 A browser-only edition of emmy v0.6 for static hosting, including GitHub Pages. No Python, Node build step, account, API, database or third-party CDN. The school-specific template images are **not** included in this publishable directory. The default backgrounds are generic and original.
 
 ## Publish with GitHub Pages
 
-1. Unzip `emmy-web-v010.zip`. Create a new public repository called `emmy` on https://github.com/new (or a different name if you prefer).
+1. Unzip `emmy-web-v012.zip`. Create a new public repository called `emmy` on https://github.com/new (or a different name if you prefer).
 2. Upload **the contents** of the `emmy-web` folder to the repository root, including the `templates` and `vendor` directories and `.nojekyll`. `index.html` should be in the root, not inside an extra folder. On macOS, Cmd+Shift+. toggles hidden files in Finder. Alternatively, add an empty `.nojekyll` file using GitHub's Create new file option.
 3. Commit the files to `main`. Open Settings → Pages. Under Build and deployment, choose Deploy from a branch, select `main` and `/(root)`, and Save. GitHub will display the published address once deployment succeeds, typically `https://YOUR-USERNAME.github.io/emmy/`.
-4. Open that address in Chrome. Check that the header says `emmy` and `v0.10 web`.
+4. Open that address in Chrome. Check that the header says `emmy` and `v0.12 web`.
 
 GitHub's official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
@@ -15,7 +15,19 @@ Never commit or upload the separate private school template pack, booklets, scre
 
 ## Upgrade an existing GitHub Pages site
 
-Replace `index.html`, `app.js`, `style.css`, `emmy.svg`, and `README.md` in your existing v0.9 repository. Commit together, wait for Pages deployment, then hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). The header should read v0.10 web. If upgrading from an earlier release, upload the entire ZIP contents instead. Existing JSON lessons remain compatible.
+Replace `index.html`, `app.js`, `style.css`, and `README.md` in your existing v0.11 repository. Commit together, wait for Pages deployment, then hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). The header should read v0.12 web. If upgrading from an earlier release, upload the entire ZIP contents instead. Existing JSON lessons remain compatible.
+
+## New in v0.12
+
+- Tap **Pen** in Teach mode to open a separate compact drawing row. Choose Pen, Highlighter or Erase. Five preset colours and three stroke widths are available for both pen and translucent highlighter; each tool remembers its own selection during the page session. The default pen is blue, and highlighter yellow. Existing strokes retain their original style.
+- **Undo** is labelled and available whenever drawing history exists, even after tapping Done. It reverses pen strokes, highlighter strokes and whole-stroke erasing, up to 40 actions per slide or diagnostic explanation. History remains when moving between slides within Teach mode. Drawing options close when leaving drawing mode; normal clicking, timer and 3D controls remain available.
+- Annotations and ink preferences are temporary, not exported or stored in JSON; no additional network requests or persistent storage.
+
+## New in v0.11
+
+- Tap **Pen** to write directly on a slide using a finger, stylus or mouse. The button becomes **Done**; Erase (whole strokes) and Undo appear only while drawing. Tap Done to return to normal clicking, including hyperlinks and 3D rotation. Timer and navigation controls remain available throughout.
+- Blue ink remains on each slide as you navigate within the same teaching session. Diagnostic explanation screens have separate ink. Live Magic Duplicate copies strokes entirely within the left panel of a paired slide, not the pupil's old working. Drawing mode resets on navigation.
+- Ink is session-only: it is not included in JSON or exports and is cleared when exiting Teach mode. No new persistence or network requests have been introduced.
 
 ## New in v0.10
 
@@ -37,7 +49,7 @@ Replace `index.html`, `app.js`, `style.css`, `emmy.svg`, and `README.md` in your
 
 ## Privacy and school use
 
-The app has no account, analytics, database or lesson upload endpoint. Questions, images, notes, diagnostics, imported templates and live rotation are kept in tab memory. JSON, PDF and PowerPoint are generated locally and downloaded. Only appearance and audio preferences are written to localStorage (key `maths-studio-preferences`); the site does not retain lesson files there. Files you put on Google Drive or another storage service follow that service's and your school's policies. GitHub Pages receives ordinary asset requests and logs visitor IP addresses for security (https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). External links open external sites, which have their own privacy practices. The site's Content Security Policy restricts scripts and fetches to the site's own origin, blocks external frames and external images, and permits embedded image data. This is defence in depth, not a security audit. The school browser, network and operating system may retain history, downloads or logs. Avoid pupil-identifiable information, only use approved storage and resources, and keep private lesson JSON/template packs out of the repository. Anyone who can access a lesson JSON can read its content, including hidden answers and notes; it is not encrypted. Do not distribute teacher copies to pupils.
+The app has no account, analytics, database or lesson upload endpoint. Questions, images, notes, diagnostics, imported templates, live rotation and teaching ink are kept in tab memory. JSON, PDF and PowerPoint are generated locally and downloaded. Only appearance and audio preferences are written to localStorage (key `maths-studio-preferences`); the site does not retain lesson files there. Files you put on Google Drive or another storage service follow that service's and your school's policies. GitHub Pages receives ordinary asset requests and logs visitor IP addresses for security (https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). External links open external sites, which have their own privacy practices. The site's Content Security Policy restricts scripts and fetches to the site's own origin, blocks external frames and external images, and permits embedded image data. This is defence in depth, not a security audit. The school browser, network and operating system may retain history, downloads or logs. Avoid pupil-identifiable information, only use approved storage and resources, and keep private lesson JSON/template packs out of the repository. Anyone who can access a lesson JSON can read its content, including hidden answers and notes; it is not encrypted. Do not distribute teacher copies to pupils.
 
 ## Prepare and teach
 
@@ -46,7 +58,7 @@ The app has no account, analytics, database or lesson upload endpoint. Questions
 - You can also upload individual blank 16:9 PNG/JPG/WebP backgrounds using Templates. Direct PDF/PPTX template conversion remains in the desktop version; export a blank slide as an image first.
 - Save JSON downloads the editable lesson with all background images, screenshots, rendered equations, parameters, notes and timers embedded. Use school-approved Drive or other permitted storage to transfer that file. On another computer, just Open JSON. There is no automatic lesson saving; save again after changes or live generated questions. Reload/closing the tab discards unsaved work. The browser may prompt before discarding, but do not rely on it. Downloaded images are base64 encoded and increase JSON file size. Very large lessons may need splitting; imports are limited to 100 MB.
 - Existing v0.6 and earlier projects can be opened. Legacy built-in backgrounds were not embedded, so apply the private pack after opening an old lesson if necessary; then Save JSON. Custom embedded backgrounds, screenshots and equations remain in the project. The web edition's JSON format remains version 1.
-- Teach mode: a compact timer with jingles, contextual answer reveal, live Magic Duplicate and Rotate 3D. Live rotations remain session-only. Drawing and blank-board controls have been removed from this edition; use the interactive whiteboard’s own tools.
+- Teach mode: a compact timer with jingles, contextual answer reveal, live Magic Duplicate and Rotate 3D. Live rotations remain session-only. Tap Pen to annotate, Done to return to clicking. The blank-board feature remains removed.
 - Export → PowerPoint or PDF creates static raster slides locally; PPTX notes are editable. The project JSON remains the editable source.
 - Appearance preferences may be stored in local browser settings; lesson content is held in the tab until downloaded, not in browser storage or on a server. No cross-device sync is provided. Keep a PowerPoint/PDF backup for teaching.
 
@@ -67,3 +79,7 @@ JavaScript syntax checks and isolated Chromium tests passed for the new diagnost
 ## v0.10 test notes
 
 JavaScript syntax checks and isolated Chromium touch-emulation tests passed for duration adjustment, no automatic input focus, starting, pausing, extending a paused/running timer, resuming, completion and stopping. Regression checks passed for contextual controls, preset timers, live duplication, diagnostic reveals, 3D dragging and link clicks (intercepted). Actual hosted pages, physical touchscreens and audio output were not tested.
+
+## v0.11 test notes
+
+JavaScript syntax and isolated Chromium touch-emulation tests passed for drawing strokes, erase and undo, retaining ink through navigation and reveal, separate debrief ink, copying left-panel ink during live duplication, returning to click mode, timer controls, and 3D rotation and link handling. The test used simulated touchscreen input and intercepted external navigation. Actual whiteboard hardware, hosted GitHub Pages and audible sound output were not tested. The pen uses a fixed blue colour and the eraser removes whole strokes; no change to lesson storage or exports.
