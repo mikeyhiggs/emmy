@@ -89,3 +89,13 @@ JavaScript syntax checks and isolated Chromium touch-emulation tests passed for 
 ## v0.11 test notes
 
 JavaScript syntax and isolated Chromium touch-emulation tests passed for drawing strokes, erase and undo, retaining ink through navigation and reveal, separate debrief ink, copying left-panel ink during live duplication, returning to click mode, timer controls, and 3D rotation and link handling. The test used simulated touchscreen input and intercepted external navigation. Actual whiteboard hardware, hosted GitHub Pages and audible sound output were not tested. The pen uses a fixed blue colour and the eraser removes whole strokes; no change to lesson storage or exports.
+
+## v0.14 — classroom layout, prime factors and printing
+
+- Drawing controls are inline in the main presentation bar, replacing timer/answer/rotation controls while drawing. Tap Done to return; a running timer continues. Narrow displays can horizontally scroll the tool choices. Undo remains available after Done. No palette overlaps the slide or changes its size.
+- Diagram → Prime-factor Venn diagram: enter two whole numbers from 2 to 10,000. Common prime factors (including multiplicities) occupy the intersection. The Properties answer shows HCF and LCM. Untick Show prime factors for a blank modelling diagram. The usual frequency Venn is unchanged. Magic Duplicate can vary either integer.
+- Print slide: select a slide, click Print slide and choose one copy (A4 landscape) or two identical copies (A4 portrait, cut line). Hidden answers are excluded by default. Use the browser print dialog or Save as PDF. If the printer overrides the page layout, manually choose the indicated A4 orientation, scale 100% and disable headers/footers.
+- Update index.html, app.js, toolkit.js, style.css and README.md. Existing projects remain compatible. No new network calls or storage.
+
+## v0.15 — unknown measurements and reverse questions
+Select a diagram, tick **Use letter** beneath a supported measurement, and optionally change the letter. The number remains editable and drives the geometry. For area and volume figures with one unknown, **Make reverse question** creates or replaces the question heading with the calculated area/volume and adds or updates a hidden answer. Check the wording and any existing scaffolds before teaching. Editing the linked question manually detaches it from automatic updates. Magic Duplicate recalculates linked givens and answers; rotation does not change them. Letters also work on labelled Venn regions, pie frequencies, prime Venn headings and probability tree branches. Graph scales, unlabeled graph parameters and derived distractor lengths are not covered. Older projects remain compatible. No new dependencies or storage changes.

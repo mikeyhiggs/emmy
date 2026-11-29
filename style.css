@@ -40,3 +40,34 @@
 .ink-controls #undoInk[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none}
 .ink-controls #pen{width:72px;min-width:72px}.ink-controls #undoInk{width:84px;min-width:84px;justify-content:center;align-items:center}
 .timer-control:has(#timerMenu:not([hidden])){z-index:7}
+
+/* v0.14: a single fixed-height control bar; drawing replaces the central tools. */
+.teachControls{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;min-height:62px;height:62px;padding:5px 6px}
+.teach-nav,.teach-exit,.teach-actions{grid-column:auto;grid-row:auto;flex-wrap:nowrap;gap:5px;min-width:0}
+.teach-actions{justify-content:flex-start}
+.teachControls button{min-height:48px;min-width:48px;padding:7px 10px;white-space:nowrap;flex-shrink:0}
+.teach-regular{display:flex;align-items:center;gap:5px;flex:1;min-width:0;justify-content:center}
+.teach-context{display:flex;align-items:center;gap:5px;min-width:0;overflow-x:auto;scrollbar-width:thin;touch-action:pan-x}
+.teach-context button{touch-action:pan-x}
+.teachControls.ink-open .teach-regular{display:none}
+#inkOptions{position:static;transform:none;bottom:auto;left:auto;width:auto;max-width:none;max-height:none;height:52px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;justify-content:flex-start;gap:5px;padding:0 2px;background:transparent;border:0;border-radius:0;box-shadow:none;scrollbar-width:thin;touch-action:pan-x}
+#inkOptions .ink-group{flex:0 0 auto;gap:3px;padding-left:4px}
+#inkOptions button{min-width:44px;min-height:44px;height:44px;padding:5px 7px;touch-action:pan-x}
+#inkOptions .ink-swatch,#inkOptions .ink-width{width:44px}
+#inkOptions .ink-swatch span{width:24px;height:24px}
+#inkOptions .ink-width span{width:24px}
+.ink-controls #undoInk{min-width:48px;width:48px;font-size:21px}
+.ink-controls #pen{width:66px;min-width:66px}
+@media(max-width:900px){.teachControls{height:116px;min-height:116px;grid-template-columns:1fr 1fr;grid-template-rows:48px 52px;gap:5px}.teach-nav{grid-column:1;grid-row:1}.teach-exit{grid-column:2;grid-row:1}.teach-actions{grid-column:1/-1;grid-row:2}.teach-regular{justify-content:flex-start}}
+/* Print only the chosen slide, with no app UI or teacher notes. */
+#printSheet[hidden]{display:none}
+.print-preview{display:flex;justify-content:center;background:#f3f2f6;padding:12px;border-radius:8px;max-height:280px;overflow:auto}
+.print-preview .paper{background:#fff;width:140px;aspect-ratio:210/297;padding:8px;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 1px 6px #0002}
+.print-preview .paper.single{width:200px;aspect-ratio:297/210}
+.print-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border:1px solid #ddd}
+@page emmySingle{size:A4 landscape;margin:10mm}
+@page emmyDouble{size:A4 portrait;margin:10mm}
+@media print{body.printing{display:block!important;height:auto!important;overflow:visible!important;background:white!important;margin:0!important;padding:0!important}body.printing>*:not(#printSheet){display:none!important}body.printing #printSheet{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:0;padding:0;box-sizing:border-box;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printSheet.single{page:emmySingle;width:277mm;height:189mm}#printSheet.double{page:emmyDouble;width:190mm;height:276mm}#printSheet .print-copy{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%;break-inside:avoid}#printSheet.double .print-copy+.print-copy{border-top:1px dashed #aaa}#printSheet img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}}
+
+/* v0.15: unknown measurement labels */
+.unknown-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}.unknown-row label{display:flex;align-items:center;gap:5px;margin:0}.unknown-row input[maxlength]{width:46px;text-align:center;padding:5px}.unknown-row input:disabled{opacity:.45}#reverseQuestion{margin-top:6px;width:100%;color:var(--accent)}
