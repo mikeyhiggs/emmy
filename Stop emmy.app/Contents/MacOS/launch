@@ -1,0 +1,50 @@
+#!/bin/bash
+# Finder/Dock launcher for the local emmy project.
+set -u
+MODE=stop
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PARENT="$(cd "$HERE/../../.." && pwd)"
+CONFIG="$HOME/Library/Application Support/Emmy Launcher"
+
+message() {
+    /usr/bin/osascript - "$1" <<'APPLESCRIPT' >/dev/null 2>&1
+on run argv
+    display dialog (item 1 of argv) with title "emmy" buttons {"OK"} default button "OK" with icon note
+end run
+APPLESCRIPT
+}
+valid() { [[ -f "$1/main.py" && -f "$1/static/index.html" ]]; }
+PROJECT=""
+if valid "$PARENT"; then
+    PROJECT="$PARENT"
+elif [[ -f "$CONFIG/project-path-v06" ]]; then
+    PROJECT="$(cat "$CONFIG/project-path-v06")"
+fi
+if ! valid "$PROJECT"; then
+    PROJECT="$(/usr/bin/osascript <<'APPLESCRIPT' 2>/dev/null
+POSIX path of (choose folder with prompt "Choose your emmy project folder (the one containing main.py).")
+APPLESCRIPT
+)" || exit 0
+    PROJECT="${PROJECT%/}"
+fi
+if ! valid "$PROJECT"; then
+    message "That does not look like the emmy project folder. Please try again and select the folder containing main.py."
+    exit 1
+fi
+mkdir -p "$CONFIG" && printf '%s' "$PROJECT" > "$CONFIG/project-path-v06"
+PYTHON="$PROJECT/.venv/bin/python"
+if [[ ! -x "$PYTHON" ]]; then
+    message "emmy needs its initial Python setup first. Open the project folder in VS Code and run the three setup commands in the launcher README. Then double-click emmy again."
+    exit 1
+fi
+RESULT="$("$PYTHON" "$HERE/../Resources/controller.py" "$MODE" "$PROJECT" 2>&1)"
+STATUS=$?
+if [[ "$STATUS" -ne 0 ]]; then
+    message "$RESULT"
+    exit "$STATUS"
+fi
+if [[ "$MODE" == start ]]; then
+    /usr/bin/open -a 'Google Chrome' 'http://127.0.0.1:8006' 2>/dev/null || /usr/bin/open 'http://127.0.0.1:8006'
+else
+    message "$RESULT"
+fi
