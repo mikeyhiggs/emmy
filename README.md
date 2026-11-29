@@ -1,13 +1,13 @@
-# emmy · v0.12 web
+# emmy · v0.13 web
 
 A browser-only edition of emmy v0.6 for static hosting, including GitHub Pages. No Python, Node build step, account, API, database or third-party CDN. The school-specific template images are **not** included in this publishable directory. The default backgrounds are generic and original.
 
 ## Publish with GitHub Pages
 
-1. Unzip `emmy-web-v012.zip`. Create a new public repository called `emmy` on https://github.com/new (or a different name if you prefer).
+1. Unzip `emmy-web-v013.zip`. Create a new public repository called `emmy` on https://github.com/new (or a different name if you prefer).
 2. Upload **the contents** of the `emmy-web` folder to the repository root, including the `templates` and `vendor` directories and `.nojekyll`. `index.html` should be in the root, not inside an extra folder. On macOS, Cmd+Shift+. toggles hidden files in Finder. Alternatively, add an empty `.nojekyll` file using GitHub's Create new file option.
 3. Commit the files to `main`. Open Settings → Pages. Under Build and deployment, choose Deploy from a branch, select `main` and `/(root)`, and Save. GitHub will display the published address once deployment succeeds, typically `https://YOUR-USERNAME.github.io/emmy/`.
-4. Open that address in Chrome. Check that the header says `emmy` and `v0.12 web`.
+4. Open that address in Chrome. Check that the header says `emmy` and `v0.13 web`.
 
 GitHub's official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
@@ -15,7 +15,13 @@ Never commit or upload the separate private school template pack, booklets, scre
 
 ## Upgrade an existing GitHub Pages site
 
-Replace `index.html`, `app.js`, `style.css`, and `README.md` in your existing v0.11 repository. Commit together, wait for Pages deployment, then hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). The header should read v0.12 web. If upgrading from an earlier release, upload the entire ZIP contents instead. Existing JSON lessons remain compatible.
+Replace `index.html`, `app.js`, `style.css`, and `README.md` in your existing v0.12 repository. Commit together, wait for Pages deployment, then hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). The header should read v0.13 web. If upgrading from an earlier release, upload the entire ZIP contents instead. Existing JSON lessons remain compatible.
+
+## New in v0.13
+
+- The drawing palette floats just above the presentation controls, over the bottom of the slide, rather than taking up layout space. The slide and annotation coordinates remain unchanged when opening or closing it. The Undo slot is reserved to avoid toolbar reflow. Tap Done to hide the palette.
+- Circle diagrams have a **Measurement shown** selector: Radius or Diameter. Switching preserves the physical size; e.g. radius 5 cm becomes diameter 10 cm. Enter the selected measurement directly. The line runs from the centre to the edge for radius, or across the circle through its centre for diameter. The stored parameter remains radius, so area calculations, linked answers, rotation, duplicates and old JSON files remain compatible. Magic Duplicate increments the displayed measurement. Older versions may display a radius instead of the selected diameter.
+- No new storage or network requests. Existing lessons remain compatible.
 
 ## New in v0.12
 
