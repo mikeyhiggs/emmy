@@ -13,3 +13,5 @@
 #modelFigure,#fitFigure{display:block;width:100%;margin-bottom:6px}
 
 .build-label{display:inline-block;font-size:10px;color:var(--muted);margin-left:8px;vertical-align:middle}#teachStage.orbiting{cursor:grab}#teachStage.orbiting:active{cursor:grabbing}.field input[type=range]{width:100%;accent-color:var(--accent)}
+.dq-option{border:1px solid var(--border);border-radius:9px;padding:10px;margin:8px 0}.dq-option textarea{width:100%;resize:vertical}.dq-option .field{margin:5px 0}#dqQuestion{width:100%}
+#teachStage svg.diagnostic-debrief{position:absolute;inset:0;z-index:2;pointer-events:none}
