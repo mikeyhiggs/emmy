@@ -1,0 +1,7 @@
+(()=>{'use strict';let lights=null,snow=null,next=null,end=null;const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function enabled(){try{return JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}').season==='christmas'}catch{return false}}
+function clearSnow(){snow?.remove();snow=null;clearTimeout(end)}
+function schedule(){clearTimeout(next);if(enabled()&&!motion.matches)next=setTimeout(flurry, (20+Math.random()*40)*60000)}
+function flurry(){clearSnow();if(!enabled()||motion.matches||document.hidden){schedule();return;}snow=document.createElement('div');snow.className='emmy-snow';snow.setAttribute('aria-hidden','true');for(let i=0;i<13;i++){const f=document.createElement('i');f.style.left=(Math.random()*100)+'%';f.style.animationDelay=(Math.random()*3)+'s';f.style.animationDuration=(5+Math.random()*4)+'s';snow.append(f)}document.body.append(snow);end=setTimeout(clearSnow,12500);schedule()}
+function refresh(){clearTimeout(next);clearSnow();lights?.remove();lights=null;if(!enabled())return;lights=document.createElement('div');lights.className='emmy-lights';lights.setAttribute('aria-hidden','true');for(let i=0;i<24;i++){const bulb=document.createElement('i');bulb.style.background=['#aa5762','#c9a55f','#609487','#9580b6'][i%4];lights.append(bulb)}document.body.append(lights);schedule()}
+window.emmySeason={refresh};window.addEventListener('storage',e=>{if(e.key==='maths-studio-preferences')refresh()});motion.addEventListener?.('change',refresh);refresh();})();

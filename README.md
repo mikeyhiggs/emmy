@@ -1,3 +1,24 @@
+# Emmy 1.0 — Presentations made for maths teachers
+
+## What's new
+
+- **Diagnostic questions:** 59 original templates (472 numerical variants), across number, algebra, ratio, geometry, probability and statistics. Search the topic list; edit all choices and misconception explanations before adding. One correct option is marked; actual pupil reasoning must still be elicited. Variants are not empirically validated; review before teaching.
+- **Diagram → Compound shapes:** all 18 editable diagrams remain available under the diagram library, with a back button. Existing diagram blocks and lesson files still work.
+- **Create and Visualise:** open Visualise from the slide and panel you want to use. Configure any of its eight tools, including flat or partly folded nets, and click Add to slide. A static PNG of the currently displayed diagram is transferred directly to the original slide/panel, even if you subsequently select another slide. Hide any revealed answer first if it should not be shown. Return to your original Create tab. Insertions are ordinary resizable images embedded in lesson JSON and exports, not interactive objects; use Visualise for animation and manipulation. If the connection fails or Visualise was opened independently, download the diagram and paste/upload it. Opening Visualise again from Create starts a fresh connection. The transfer uses an ephemeral, same-origin BroadcastChannel; it does not upload images or store them in browser storage. Keep both tabs open. A random connection token and slide number are included in the Visualise URL, not lesson content.
+- **Clean public templates:** removed the E mark from the activity headers. No school-specific or previously embedded templates were altered. Use Templates → Use Emmy for all layouts on a backed-up existing lesson if you want to update its backgrounds.
+- **Printing:** 5 mm A4 margins rather than 10 mm. Two copies on portrait A4 are each up to 200 mm wide instead of 190 mm; one copy on landscape A4 is up to 287 mm wide. Same proportions, hidden answers off by default, dashed cutting line. Choose A4, matching orientation, 100% scale and disable browser headers/footers; physical printer margins may require fit-to-page.
+- **Settings → Seasonal theme:** off by default. Christmas adds a subtle row of lights, with a roughly 12-second snow flurry after a random 20–60 minute interval while the page is visible. Reduced-motion preference suppresses snow. Decorations are outside the slide, ignore pointer input and are excluded from printed/exported slides. Preferences are local only. Wandering animals are deferred.
+
+## Install
+
+Back up the site and save open lessons. Extract the complete ZIP at the GitHub Pages repository root (not into a nested directory), or extract the update ZIP over v0.22. Commit all changed/new files, including templates and new release.js / seasonal.js, and hard refresh after publication. The editor should show **v1.0 web**. The Visualise page retains its existing filename `explore.html` to preserve bookmarks. Private school template packs should remain outside the public repository.
+
+## Validation and limits
+
+JavaScript syntax checks and isolated Chromium tests: all 472 variants have four distinct answer strings, one marked correct answer and explanations; topic search and insertion; gallery navigation; seasonal switch; snapshot generation and simulated transfer for all eight visualisers and a flat net; one-page A4 PDF in both print modes. Real cross-tab messaging, the full deployed CSP, actual printers and classroom hardware were not tested because navigation is blocked in this test environment. This is not an exhaustive mathematical audit or complete regression test of all earlier features. No accounts, backend or lesson persistence added. Keep backups of lesson JSON.
+
+---
+
 # Emmy v0.22 — built-in slide design refresh
 
 All 11 public background PNGs are refreshed (Blank remains plain white). Slim activity headers, lavender and mint accents, clearer paired panels and a coordinated Do Now grid. All backgrounds are 1920 × 1080 and retain the existing 960 × 540 logical layout and content positions. Existing school backgrounds and saved JSON backgrounds are not changed automatically. To opt into the new appearance for an old lesson, open Templates and choose Use Emmy for all layouts, or restore one activity individually. This replaces embedded backgrounds in the current lesson only, after confirmation; save a backup first.
