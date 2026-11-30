@@ -1,4 +1,12 @@
-# Emmy 1.0 — Presentations made for maths teachers
+# Emmy 1.0.1 — Presentations made for maths teachers
+
+## 1.0.1 — split compound shapes in Teach mode
+
+- Open a slide with a native, editable compound diagram. Tap **Split shapes** in the presentation toolbar to animate the components apart; tap **Rejoin shapes** to restore the original diagram. All visible compound diagrams on the current slide split together. No additional button on other slides.
+- All 18 templates are supported. Additive templates separate into non-overlapping components, with separate colours and dimension labels. L- and U-shapes retain the given overall measurements and mark derived dimensions with question marks, rather than calculating them for pupils. Subtraction templates display the whole rectangle or square and a separate, dashed orange piece to subtract; the piece is not another additive region. Unknown letter labels remain hidden as letters.
+- The animation is approximately 850 ms and respects reduced-motion preferences. It stays within the existing diagram block, so the rest of the slide does not move. The diagram may scale to fit the separated parts. Existing handwritten ink remains on its original slide coordinates; rejoin before writing over the original outline if necessary. The split state is temporary, survives navigation during the current Teach session, and resets on exiting/re-entering Teach. Saved JSON, printouts and exports retain the assembled diagram. No new storage or network access.
+- Update from 1.0: replace index.html, app.js, compound.js and README.md, and add decompose.js. The Create header should read v1.0.1 web. The complete ZIP can also replace the site after backing up. Visualise remains unchanged.
+- Validation: checked JavaScript syntax; compared sampled SVG path areas of the separated components (subtracting cut-outs) with the calculated area of each of the 18 default templates in isolated Chromium. Visually reviewed all default separated templates. Tested animation, rejoining, unknown labels, switching to pen, navigation and state restoration. No page errors in these checks. Extreme dimensions and every rotation have not been exhaustively tested; small diagram blocks may make labels less readable. Actual GitHub deployment and classroom hardware have not been tested.
 
 ## What's new
 
