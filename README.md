@@ -1,4 +1,11 @@
-# Emmy 1.0.2 — Presentations made for maths teachers
+# Emmy 1.0.3 — Presentations made for maths teachers
+
+## 1.0.3 — measurements on folded nets
+
+- Live nets now show actual side lengths beside visible edges during folding and rotation, using leader lines and collision-aware placement. One representative edge per distinct length is labelled; non-integer calculated lengths are marked approximately. All key lengths mode (default for existing and new live nets with labels enabled) also includes a dimension summary below the solid, including perpendicular cross-section height or pyramid slant height where applicable. The summary retains dimensions even when an edge is hidden or foreshortened. Visible edges only suppresses that summary; Off suppresses folded measurements. Flat net face labels remain unchanged when Show measurements is enabled.
+- Choose a mode in Diagram → 3D nets → Folded measurements (or Edit net), or in Visualise. Teach mode has a contextual Show / Hide measurements button for live nets on the current slide. Its changes are temporary and persist during the teaching session; the initial saved configuration is unchanged. Previously saved live nets receive the new labels automatically in Teach mode; edit and save a net to regenerate its existing static print/export snapshot. Previously inserted static images must be reinserted as live nets to animate.
+- Update from 1.0.2: replace index.html, explore.html, explore.js, nets.js, net-teach.js and README.md. No new storage or network requests. Existing lessons remain compatible.
+- Validation: isolated Chromium checks of all eight solids across 720 sampled combinations of folding and rotation, checking that displayed edge labels correspond to geometric lengths and that label modes are respected. Reviewed the default folded layouts and retested live net insertion, folding, hide/show, navigation, split lock and Christmas settings. Extreme sizes and all viewing angles are not exhaustively tested; a larger net block improves label readability. Real hosting, classroom hardware and export regression testing remain outstanding.
 
 ## 1.0.2 — split locks, live folding nets and festive theme
 
