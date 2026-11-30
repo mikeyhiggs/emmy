@@ -1,3 +1,90 @@
+# Emmy v0.22 — built-in slide design refresh
+
+All 11 public background PNGs are refreshed (Blank remains plain white). Slim activity headers, lavender and mint accents, clearer paired panels and a coordinated Do Now grid. All backgrounds are 1920 × 1080 and retain the existing 960 × 540 logical layout and content positions. Existing school backgrounds and saved JSON backgrounds are not changed automatically. To opt into the new appearance for an old lesson, open Templates and choose Use Emmy for all layouts, or restore one activity individually. This replaces embedded backgrounds in the current lesson only, after confirmation; save a backup first.
+
+Update from v0.21: extract the update archive into the website root, replacing `index.html`, `explore.html`, `app.js`, `README.md` and the PNGs inside `templates/`. The complete archive includes all v0.21 functionality.
+
+# Emmy v0.21 — Compound area
+
+## v0.21: Compound area
+
+In Create, select the target slide/panel and click **Compound area** in Add content. Choose from 18 editable combinations (L, T and U shapes, offset rectangles, rectangle + square, triangle roofs, square + triangle, trapezium and parallelogram roofs, two triangles, semicircle and capsule, variable-angle sector, circular cut-outs, semicircle notch and quarter-circle cut-out). The selected diagram is a normal diagram block, not a raster image. Double-click to reopen Properties. Change the dimensions, unit, fill, orientation and optional decomposition lines. The shape and calculation update together. Add a hidden answer in Properties; Magic Duplicate varies one dimension and recalculates linked answers, rejecting invalid dimensions.
+
+Curved areas are expressed in terms of π where possible, with an approximate decimal. The default answer is shaded area, not perimeter. Letters may replace numerical measurements; as in other diagrams, this changes the linked answer to the unknown measurement(s). Reverse-question heading generation is not implemented for compound shapes. The templates constrain shape dimensions to prevent overlaps and invalid cut-outs; this is not an unrestricted freeform shape editor. Extreme aspect ratios or closely spaced labels may require manual adjustment.
+
+Update from v0.20: replace `index.html`, `explore.html`, `app.js`, `toolkit.js`, `README.md` and add `compound.js`. The complete ZIP can also be extracted at the repository root. Save open lessons and retain a backup. Existing lesson format remains version 1; new compound diagrams require v0.21.
+
+Validation: all 18 default templates rendered and their calculated areas were compared with independently computed polygon/arc outline areas (sampled curves). Isolated Chromium tests checked insertion, editing, invalid dimensions, hidden-answer updating, decomposition toggle and Magic Duplicate. This is not exhaustive parameter, export, deployed-site or school-hardware testing. No new network calls or storage are introduced.
+
+
+**Presentations made for maths teachers.**
+
+This release builds directly on v0.16 (the classroom usability release). It retains all of those features, including carry working, the visualiser camera, minute timers, symbols, double-click editing, image paste and narrow-screen layout.
+
+## Install
+
+1. Save any open lesson to JSON and back up the existing GitHub Pages site.
+2. Extract the full ZIP and copy its contents to the existing site's root (not a nested directory). Commit together. Keep `.nojekyll`, `templates/` and `vendor/` in place. Alternatively, from v0.16 only, extract the update ZIP over the root.
+3. Wait for GitHub Pages to publish and hard-refresh. Create is still `index.html`; the new Explore mode is `explore.html`. The editor header reads **v0.21 web**.
+4. Keep school template packs and lesson JSON private; only public generic assets are included in this release.
+
+## Two modes
+
+- **Create** is the existing lesson builder; all lessons open as before.
+- **Explore** opens in a separate browser tab, leaving the original lesson intact. The latest v4 visualisation suite was incorporated, including areas, angles, number line, fraction wall, graphs, solids and nets, visual proofs and graph transformations. It uses the same brand and reads the saved accent colour on opening. Use the original Create tab to return to a lesson; the Create link in Explore opens a fresh editor tab.
+- Download diagram exports a static PNG of the current diagram, as displayed, not the separate answer panel. Import the PNG with Upload or copy it from your computer into Create. Live interactive visualisations are not embedded in slide JSON yet, and the two modes do not share annotation or timer state.
+
+## Teacher-led variation
+
+Open **Variation sequence** in Question tools. Choose a GCSE domain, topic, variation focus, exact comma-separated values (2–8) and any fixed parameters. Press Build preview. Review the question, diagram, hidden answer and scaffold. Edit wording, answer and scaffold, reorder or remove examples, then choose the layout and insert the approved sequence. The first example becomes the fixed model in the paired layout. The teacher chooses the sequence and scaffolding; the tool does not make curriculum or pedagogy decisions.
+
+108 focus rules, 82 distinct topic labels, across Number, Algebra, Ratio and proportion, Geometry and measures, Probability and Statistics. Some entries retain an original prebuilt sequence rather than allowing arbitrary parameter values. This is an expanded GCSE-oriented catalogue, not a complete audited exam-board specification map. No automated AI calls. The original Quick examples and Magic Duplicate remain available.
+
+Edited answers are detached from their source diagram so manual choices aren't overwritten. Review any wording/answer edits together. New parameterised examples have no legacy live-recipe metadata, so live Another is not available for most text-only new sequences; linked diagram duplication works where the existing diagram-based rules allow it. Scaffold checkboxes apply to non-starter layouts; Do Now grids omit scaffolds. New variation sequences are editable ordinary slides, not permanently linked sequences.
+
+## Bar models
+
+The diagram library includes part–whole, comparison and equal-parts bars. Values control proportional lengths or equal partitions. Use the normal diagram properties to change numbers, hide supported values behind letters and add hidden answers. These are basic one- or two-row models; arbitrary multi-segment ratio models are not yet supported.
+
+## Testing and limitations
+
+Isolated Chromium: all 108 rule baseline configurations produced a question/answer; checked editing, reordering and inserting a variation sequence, the three bar model answers/renderers, settings, entering/exiting Teach, all eight Explore tabs and PNG export. This is not a complete mathematical proof of every user-entered combination, nor a full regression test of all v0.16 features. Actual GitHub Pages deployment, school browser restrictions, hardware and native clipboard/camera require classroom testing. No new accounts, remote APIs or persistence for lessons. Preferences remain local. Downloaded lessons and diagrams are ordinary unencrypted local files.
+
+---
+
+## Previous version notes (v0.16 and earlier)
+
+# emmy v0.16 web — classroom usability update
+
+This is based on the released v0.15 web build. The larger Create/Explore integration and intelligent-variation expansion are not part of this classroom patch.
+
+## Upgrade an existing v0.15 GitHub Pages installation
+
+1. Save your open lesson JSON and keep a backup of your current site.
+2. Replace `index.html`, `app.js`, `style.css` and `README.md` from the update-only archive, together in one commit. If coming from a different version, use the full archive. Keep `.nojekyll`, `templates` and `vendor` in the repository root.
+3. After Pages deploys, hard-refresh (Ctrl+Shift+R on Chromebook, Cmd+Shift+R on Mac). Check the header reads **v0.16 web**.
+4. Open existing lesson JSON as usual. No new dependencies or server required.
+
+## Classroom changes
+
+- **We do working:** when advancing between paired slides with identical visible left panels and matching backgrounds, left-panel handwriting copies automatically if the next left panel has no ink. The You do side does not carry over. Use Carry working for a deliberate manual copy when the questions differ. Undo removes inherited working. Each slide retains its own copy; later changes do not retroactively update earlier slides. Ink is session-only and cleared on exiting Teach mode, not included in JSON or exports.
+- **Camera:** in Teach mode tap Camera, allow camera permission, and choose your USB visualiser from the list if more than one camera is available. The browser chooses its default camera initially. Back to slide stops every video track; slide navigation and exiting Teach also stop it. The timer continues while the camera is open. No microphone access, recording, upload or storage. HTTPS (GitHub Pages) or localhost and school browser permission are required. Check that the camera is directed at the intended paper/work, not pupils.
+- **Timer:** choose seconds or minutes, use ±30 seconds or ±1 minute, and a 10-minute preset. The slide timer in Properties also accepts minutes. Running countdown remains in seconds internally; +30s still available.
+- **Editing:** double-click or double-tap a block to open its properties; text is focused for editing. Add Text immediately opens its editor. Select characters in text and use xⁿ for supported superscript characters, or use the provided Unicode symbols (², ³, π, √, ×, ÷ etc.). These are ordinary text characters, not arbitrary rich-text formatting.
+- **Clipboard:** Ctrl/Command+V accepts image files offered by the browser clipboard event. Selected image blocks can be copied using Ctrl/Command+C on a supported secure browser. Click the slide canvas before pasting; normal text paste still works. School clipboard restrictions may require Upload as a fallback.
+- **Layout:** Duplicate slide is labelled explicitly and accessible above the thumbnail list and canvas. Content insertion and question generation are grouped. On screens up to 1200px, properties open in a closable drawer, preserving a wide slide preview. The thumbnail list has its own scroll area, and selection is automatically scrolled into view.
+- **Settings:** the button now opens accent colour, timer sound and volume settings, with a sound preview. Only these preferences are stored locally.
+
+## Testing and limitations
+
+JavaScript syntax checked. Isolated Chromium checks exercised settings, text symbols, double-click editing, left-only carry-over and Undo, minute timer, synthetic image paste, camera opening/closing using a simulated local stream, and a 50-slide lesson at 850px viewport width. Hosted navigation is blocked in the test environment; real camera permissions, USB visualiser compatibility, native clipboard and school touchscreen behaviour need a classroom test. No independent security audit.
+
+The publishable archive includes generic template images only. Do not upload private school template packs, lesson JSON, screenshots, or pupil information to the public repository.
+
+## Earlier documentation
+
+The following describes earlier releases; use the upgrade instructions above for this version.
+
 # emmy · v0.13 web
 
 A browser-only edition of emmy v0.6 for static hosting, including GitHub Pages. No Python, Node build step, account, API, database or third-party CDN. The school-specific template images are **not** included in this publishable directory. The default backgrounds are generic and original.
@@ -99,3 +186,5 @@ JavaScript syntax and isolated Chromium touch-emulation tests passed for drawing
 
 ## v0.15 — unknown measurements and reverse questions
 Select a diagram, tick **Use letter** beneath a supported measurement, and optionally change the letter. The number remains editable and drives the geometry. For area and volume figures with one unknown, **Make reverse question** creates or replaces the question heading with the calculated area/volume and adds or updates a hidden answer. Check the wording and any existing scaffolds before teaching. Editing the linked question manually detaches it from automatic updates. Magic Duplicate recalculates linked givens and answers; rotation does not change them. Letters also work on labelled Venn regions, pie frequencies, prime Venn headings and probability tree branches. Graph scales, unlabeled graph parameters and derived distractor lengths are not covered. Older projects remain compatible. No new dependencies or storage changes.
+
+Validation: inspected a four-slide design preview, checked default and embedded background selection, cancel/confirm reset-all, portable JSON embedding of all 11 backgrounds, and 1920 × 1080 slide rasterisation in isolated Chromium with locally supplied image bytes. Deployed website, actual classroom hardware and full export regression tests were not run.
