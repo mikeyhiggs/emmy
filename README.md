@@ -1,3 +1,38 @@
+# Emmy 2.0.5
+
+**Install:** Back up your repository and lesson JSON files. Extract the eight files in the cumulative 2.0.5 update ZIP into an existing 2.0, 2.0.1, 2.0.2, 2.0.3 or 2.0.4 repository, or use the complete ZIP for a fresh installation. Commit and refresh; the header reads `v2.0.5 web`. Never commit private school template packs or lesson files to a public repository.
+
+## Mathematical literacy (2.0.5)
+
+- Turn and talk: add an optional sentence stem directly below the questions. Emmy reserves a footer on each generated discussion slide, including paired comparisons. Leave it empty for the previous layout. Long prompts and unusual school backgrounds may need a preview check.
+- Add activity → Read notation: enter mathematical notation and the wording to read aloud. Plain Unicode notation works immediately; enable Typeset as LaTeX for fractions, roots and other notation. The wording is visible by default, or tick Hide reading until Answers for retrieval. Each expression produces one slide, with the speaking icon. No audio or automatic reading is generated; the teacher supplies the intended mathematical wording.
+- Both activities are saved with the lesson JSON; no new storage or network calls.
+
+## I say / We say (2.0.4)
+
+- Add activity → I say / We say. Edit a word, phrase or sentence once; Emmy creates one slide per phrase with a speaking icon and I say / We say heading. Model and repeat on the same slide. Add, reorder or remove phrases inline. Existing two-slide rehearsal activities are retained until edited.
+- Definition → Practise aloud creates a new rehearsal activity immediately afterwards using the term and definition. School backgrounds, accessibility settings, notes and JSON saving are retained. No microphone, audio recording or automatic speech is used.
+- Verification: isolated Chromium passed creation, text edits, preview navigation, phrase addition/reordering/removal, JSON roundtrip, Teach navigation, definition reuse and coexistence with cloze. Actual classroom and full export testing remain outstanding.
+
+## Vocabulary activities (2.0.2)
+
+- Add activity → Definition: edit a key word and definition directly in the notebook. Add more definitions for one slide per term. Review as blanks inserts a new recall activity immediately afterwards, hiding the key word initially.
+- Add activity → Fill in the blanks: type the complete sentence, then put the missing words or phrases in [square brackets], or select text and click Make selected text a blank. Multiple blanks are supported. The word bank is optional and alphabetised. The default slide uses a whiteboard layout, so the existing 20s / 1m / 2m quick timers are available, along with a configurable activity timer. Answers replaces the masked sentence with the full sentence, and Hide answers restores it. All blanks reveal together; the completed sentence may wrap differently. Use short definitions and sentences for readability. The bracket notation is reserved for blanks in these activities.
+- Vocabulary slides use existing blank and whiteboard school templates if selected. Notes, ordering, duplicate activities and JSON saving work as before. No pupil response collection or additional storage is introduced.
+- Verification: isolated Chromium (injected local scripts, CSP/hosting not exercised) passed creation, inline edits, selected-word marking, multiple blanks, optional bank, definition-to-recall insertion, quick timer controls, reveal/hide, item addition/reordering/deletion, project roundtrip and school-template answer PNG rendering. The earlier inline maths/theme/Teach Another smoke test passed again. Actual school hardware and full print/PDF/PPT regression remain untested.
+
+## 2.0.1 refinements (included)
+
+- The lesson notebook now shows question cards directly inside activities. Edit numeric values and written prompts in place (committed on leaving the field); the compiled slides update automatically. Click a question heading to preview its slide. Develop makes an editable copy; Another creates a validated random question by changing a supported numeric property while retaining the question type, or choosing a different recipe variant. It is not a guarantee of identical difficulty. Options reveals shape, rotation and other fields. Use More tools for bulk generation, LaTeX, screenshots and advanced editing. New free-text activities start with an editable placeholder: replace it before teaching.
+- Insert an activity between existing ones, reuse a question in another activity, collapse individual activities, show answers in the notebook, or hide the presentation preview. The original activity editor and Classic editor remain available. Activities with manually altered slides retain those slides and use the existing-slide workflow rather than silently regenerating them.
+- Theme is visible on the main workspace. Import the existing private Emmy template JSON pack with Import and apply, or Manage individual backgrounds for PNG/JPG/WebP uploads. School backgrounds are immediately enabled for generated slides. Use Save school theme on this device to retain an optional browser-local default for new lessons. Forget saved school theme clears that preference, not existing lesson backgrounds. No private assets are included in the distribution; lesson JSON still embeds backgrounds. Raw PowerPoint import is not new functionality in this release. School templates with unusual margins or comparison headers should be visually checked.
+- In Teach mode, Another creates a random fresh question on supported slides, keeps the original and preserves left-panel ink for paired slides. Structured individual/paired example activities keep their editable examples after inserting a supported variant. Arbitrary text, custom wording/scaffolds, static screenshots and unsupported layouts do not receive automatic structured random variation; older supported recipe/diagram slides use their legacy safe variation rules with random selection. Some legacy manually edited slides still need the Classic editor.
+- The tagline is removed from both Create and Visualise. The prior 2.0 font choices and existing teaching engine remain.
+
+**Verification:** Isolated Chromium tests passed for inline dimension edits, shape and rotation, radius/diameter, Develop and Another, mid-lesson activity insertion, prompt edits, collapse/expand, hiding and restoring preview, private pack import and device default, switching back to Emmy, project roundtrip, teaching Another and returning to an editable activity. Syntax and ZIP checks passed. Full classroom hardware, actual hosted deployment, all legacy slides and export regression tests remain outstanding. No changes to font assets or live net engine.
+
+---
+
 # Emmy 2.0 — Design learning, not slides
 
 **Install:** back up your existing repository and lesson JSON files. If you are on 1.1.1, extract the update ZIP into the repository root, replacing the existing files. For any earlier version, use the complete ZIP. Commit and refresh. Header reads `v2.0 web`. Do not publish your private school template pack or lesson data in the repository.
