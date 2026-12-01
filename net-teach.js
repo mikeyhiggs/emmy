@@ -2,7 +2,7 @@
 // Net poses are ephemeral during teaching; the saved image and initial configuration stay unchanged.
 const netViews=new Map();let netAnimation=0;
 function netView(b){return netViews.get(b.id)||EmmyNets.clean(b.net)}
-function visibleNets(){return lesson.slides[teachIndex].blocks.filter(b=>b.kind==='image'&&EmmyNets.clean(b.net)&&(!b.answerOnly||reveal))}
+function visibleNets(){return lesson.slides[teachIndex].blocks.filter(b=>focusVisible(b)&&b.kind==='image'&&EmmyNets.clean(b.net)&&(!b.answerOnly||reveal))}
 function paintNet(b){const g=[...$('teachStage').querySelectorAll('g[data-block]')].find(g=>g.dataset.block===b.id);if(g)g.innerHTML=`<svg x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" viewBox="0 0 800 500" preserveAspectRatio="xMinYMin meet">${EmmyNets.markup(netView(b))}</svg>`;}
 function cancelNetAnimation(){if(netAnimation)cancelAnimationFrame(netAnimation);netAnimation=0;$('foldNet').disabled=false;}
 function netButton(){const bs=visibleNets(),btn=$('foldNet');btn.hidden=explaining||!bs.length;btn.textContent=bs.some(b=>netView(b).fold<100)?'Fold net':'Unfold net';const measure=$('netMeasurements');measure.hidden=btn.hidden;const shown=bs.some(b=>{const q=netView(b);return q.labels&&(q.fold===0||q.foldedLabels!=='off')});measure.textContent=shown?'Hide measurements':'Show measurements';measure.setAttribute('aria-pressed',String(shown));}

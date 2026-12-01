@@ -52,7 +52,7 @@ function decompositionMarkup(b,t){
  return `<g transform="rotate(${angle} 160 115)">${out}</g>`;
 }
 const decompositionStates=new Map();let decompositionAnimation=0;
-function visibleCompounds(s=lesson.slides[teachIndex]){return s.blocks.filter(b=>b.kind==='diagram'&&isCompound(b.shape)&&b.allowSplit!==false&&compoundValid(b)&&(!b.answerOnly||reveal));}
+function visibleCompounds(s=lesson.slides[teachIndex]){return s.blocks.filter(b=>focusVisible(b)&&b.kind==='diagram'&&isCompound(b.shape)&&b.allowSplit!==false&&compoundValid(b)&&(!b.answerOnly||reveal));}
 function decompositionView(b){
  const original=figureView(b).view.split(/\s+/).map(Number),raw=decompositionMarkup(b,1);
  const probe=document.createElementNS(NS,'svg');probe.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden';probe.setAttribute('width','400');probe.setAttribute('height','400');probe.innerHTML=raw;document.body.appendChild(probe);
