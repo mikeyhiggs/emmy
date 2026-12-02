@@ -345,3 +345,25 @@ The default authoring view now foregrounds Retrieval, Teaching chunk and Practic
 
 ## v2.1.1 — Calm start (preview)
 New lessons open with one editable Do Now slide, four empty question slots and a single obvious next action: Plan first teaching chunk. Type or paste into each slot. Question options reveal the topic generator, symbols, hidden answers and advanced tools. Pasting into an individual starter slot replaces it rather than adding another question. Existing imported projects are not automatically given a starter. The chunk dialog prioritises topic and learning intention, with sequence adjustments in a disclosure. The previous teaching engine and tools remain. This is a preview; verify classroom projection and export before relying on it.
+
+## Emmy 2.1.2 — shared maths library and Slides
+
+- Every inline editable question, including each of the four Do Now slots, has a direct Choose/Change question button. The chunk creation and activity editing dialogs use the same searchable visual library. Search, six subject areas, recent choices and locally saved favourites are available. The catalogue has 132 entries including Write my own, five interactive representations, and 18 compound area presets (some entries are different representations of a skill, not distinct GCSE skills).
+- Compound area questions retain their editable dimensions and calculated answers. Decomposition lines are hidden by default; the question card has a checkbox to show them. Existing Teach-mode split/rejoin tooling remains in place. L and T shapes have dedicated diagnostic templates suggested for hinge/recheck slides. Other shapes still require choosing or authoring a diagnostic.
+- Slides replaces Classic as a presentation-first workspace: flat thumbnails, one-click blank slides, template layouts, the original drag/resize canvas, and direct Text, Maths, Diagram, Paste screenshot, Image, Link, and Maths question controls. A library question fills an empty blank slide or inserts a new slide. The same JSON project and Teach mode are retained. Manually editing generated slides may prevent their activity from being regenerated in Planner; this protects manual edits. No automatic lossless conversion of arbitrary slide edits into a teaching chunk is claimed.
+- The catalogue includes existing question and diagram engines, but the separate visualisation suite, nets, diagnostic editor and advanced sequence editor remain specialised tools. There is no claim of complete GCSE coverage. Review generated questions before use, particularly diagrams that include clues or use approximate answers.
+- Isolated Chromium checks loaded all scripts in order with local storage stubbed; tested four-slot starter, 131 prebuilt library seed entries, compound selection, generated L-shape teaching chunk, L-shape hinge, JSON cleaning round-trip, Slides switch, blank-slide insertion and T-shape question generation. Normal HTTP navigation was blocked in the test environment; deployed clipboard permissions, live manipulative animations, school hardware and exports were not regression-tested.
+
+### Curriculum coverage — initial inventory
+The six categories follow the current DfE GCSE mathematics subject-content areas for England (https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives). This is a library inventory and gap list, not a formal specification compliance audit.
+
+| Area | Existing examples in the library | Priorities to investigate/add |
+|---|---|---|
+| Number | fractions, decimals, signed arithmetic, indices, surds, HCF/LCM, rounding, bounds, standard form | fractions of quantities, FDP conversions, written methods, estimation, recurring decimals |
+| Algebra | expanding/factorising, linear and quadratic equations, sequences, functions, graphs, inequalities, simultaneous equations | rearranging formulae, graphical inequalities, completing the square variants, algebraic proof, graph transformations |
+| Ratio and proportion | percentages, ratio sharing, rates, density, direct/inverse proportion, scale factors | compound unit conversions, best buys, more contextual and multi-step problems |
+| Geometry and measures | area, compound area, volume, angle facts, Pythagoras, right-angle trigonometry | compound area with missing derived lengths, perimeter, surface area, bearings, constructions, circle theorems, transformations, sine/cosine rule, vectors and proofs |
+| Probability | basic probability, complements, trees and Venn diagrams | sample spaces, relative frequency, conditional probability, independent/dependent events and combined-event variations |
+| Statistics | means, medians, range, IQR, charts, box plots, histograms, cumulative frequency | sampling and bias, interpreting/comparing distributions, scatter and time series questions, grouped-data estimates |
+
+A topic may already be supported by a specialised tool or a single recipe elsewhere; the priority is reusable, validated question families with meaningful variation and, where useful, diagnostic distractors. The full curriculum audit remains to be completed.
