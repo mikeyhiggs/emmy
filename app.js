@@ -79,15 +79,15 @@ function rotatedDiagram(b){const angle=rotationOf(b),raw=diagram(b);if(!angle)re
  return `<g transform="rotate(${angle} 160 115)">${upright}</g>`;
 }
 const figureBoundsCache=new Map();
-function figureView(b){const raw=rotatedDiagram(b);let view=figureBoundsCache.get(raw);if(!view){
+function figureView(b){const raw=rotatedDiagram(b),measured=positionedLabels(raw,b);let view=figureBoundsCache.get(measured);if(!view){
  // Measure the real drawing including label extents, not the old oversized fixed canvas.
- if(document.createElementNS&&document.body){const probe=document.createElementNS(NS,'svg');probe.setAttribute('width','400');probe.setAttribute('height','400');probe.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none';probe.innerHTML=`<g>${raw}</g>`;document.body.appendChild(probe);try{let r=probe.firstElementChild.getBBox();if(rotationOf(b)){// Measure rotated outlines rather than rotating their large axis-aligned bounding rectangles.
+ if(document.createElementNS&&document.body){const probe=document.createElementNS(NS,'svg');probe.setAttribute('width','400');probe.setAttribute('height','400');probe.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none';probe.innerHTML=`<g>${measured}</g>`;document.body.appendChild(probe);try{let r=probe.firstElementChild.getBBox();if(rotationOf(b)){// Measure rotated outlines rather than rotating their large axis-aligned bounding rectangles.
  const pts=[];for(const el of probe.querySelectorAll('path,polygon,polyline,rect,circle,ellipse,text')){const m=el.getCTM();if(!m)continue;const add=(x,y)=>pts.push([m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);const tag=el.localName;
  if(tag==='polygon'||tag==='polyline'){for(const pt of Array.from(el.points))add(pt.x,pt.y)}else if(tag==='path'&&el.getTotalLength){const len=el.getTotalLength();for(let i=0;i<=128;i++){const pt=el.getPointAtLength(len*i/128);add(pt.x,pt.y)}}else if(tag==='circle'||tag==='ellipse'){const cx=el.cx.baseVal.value,cy=el.cy.baseVal.value,rx=tag==='circle'?el.r.baseVal.value:el.rx.baseVal.value,ry=tag==='circle'?rx:el.ry.baseVal.value;for(let i=0;i<128;i++){let t=2*Math.PI*i/128;add(cx+rx*Math.cos(t),cy+ry*Math.sin(t))}}else{const q=el.getBBox();for(const x of [q.x,q.x+q.width])for(const y of [q.y,q.y+q.height])add(x,y)}}
  if(pts.length){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);r={x:Math.min(...xs),y:Math.min(...ys),width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)}}}
  if(r.width>0&&r.height>0){const pad=8;view=[r.x-pad,r.y-pad,r.width+2*pad,r.height+2*pad].map(v=>Number(v.toFixed(2))).join(' ')}}finally{probe.remove()}}
  if(!view){const r=rotationOf(b)*Math.PI/180,w=320*Math.abs(Math.cos(r))+230*Math.abs(Math.sin(r))+36,h=320*Math.abs(Math.sin(r))+230*Math.abs(Math.cos(r))+36;view=`${160-w/2} ${115-h/2} ${w} ${h}`;}
- if(figureBoundsCache.size>1500)figureBoundsCache.clear();figureBoundsCache.set(raw,view);
+ if(figureBoundsCache.size>1500)figureBoundsCache.clear();figureBoundsCache.set(measured,view);
  }return {raw,view};}
 function labelOffset(b,i){const p=b.labelOffsets?.[i];return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)?p.map(v=>clamp(v,-1000,1000)):[0,0]}
 function positionedLabels(raw,b){let i=0;return raw.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,txt=>{const k=i++,[dx,dy]=labelOffset(b,k);return `<g transform="translate(${dx} ${dy})" data-label-wrap="${k}">${txt.replace('<text','<text data-diagram-label="'+k+'"')}</g>`})}
